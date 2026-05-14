@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: user-service
+            uri: lb://user-service       # lb = load balanced via Eureka
+            predicates:
+              - Path=/users/**
+            filters:
+              - StripPrefix=0
+
+          - id: order-service
+            uri: lb://order-service
+            predicates:
+              - Path=/orders/**
+            filters:
+              - StripPrefix=0
